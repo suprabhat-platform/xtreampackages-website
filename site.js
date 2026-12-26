@@ -45,6 +45,20 @@ document.addEventListener("DOMContentLoaded", () => {
       t.hidden = !(b.dataset.f === "all" || t.dataset.cat.split(" ").includes(b.dataset.f)));
   }));
 
+  // Tap a gallery photo to view it large
+  document.querySelectorAll(".work .tile").forEach(t => t.addEventListener("click", () => {
+    const im = t.querySelector("img"), cap = t.querySelector(".cap b");
+    const lb = document.createElement("div");
+    lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Photo viewer");
+    lb.innerHTML = '<button aria-label="Close">&times;</button><img alt=""><p></p>';
+    lb.querySelector("img").src = im.currentSrc || im.src; lb.querySelector("img").alt = im.alt;
+    lb.querySelector("p").textContent = cap ? cap.textContent : "";
+    const close = () => { lb.remove(); document.removeEventListener("keydown", esc); };
+    const esc = e => { if (e.key === "Escape") close(); };
+    lb.addEventListener("click", close); document.addEventListener("keydown", esc);
+    document.body.appendChild(lb);
+  }));
+
   // FAQ: one open at a time
   const items = document.querySelectorAll(".faq details");
   items.forEach(d => d.addEventListener("toggle", () => { if (d.open) items.forEach(o => { if (o !== d) o.open = false; }); }));
