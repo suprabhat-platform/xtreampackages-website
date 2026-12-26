@@ -75,7 +75,7 @@ h3{font-size:clamp(1.45rem,2vw,1.9rem);line-height:1.15}
 
 /* Hero */
 .hero{display:grid;grid-template-columns:1fr minmax(0,min(47vw,700px));padding-top:88px}
-.hero .lid{display:flex;align-items:flex-end;padding:110px 9% 100px}
+.hero .lid{display:flex;align-items:center;padding:90px 9% 90px}
 .hero-copy{position:relative;z-index:1;max-width:620px}
 .hero h1{color:#fff}
 .hero .lede{margin:30px 0 42px;color:#d6cad2}
