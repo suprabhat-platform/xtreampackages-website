@@ -1,12 +1,10 @@
-/* Business details — edit here and every page updates. */
+/* Business details: edit here and every page updates. */
 const SITE = {
-  name: "Xtream Boxes and Packages Manufacturing LLC",
-  short: "Xtream",
   phoneDisplay: "+971 52 749 9121",
   phoneLink: "+971527499121",
   whatsapp: "971527499121",
   email: "info@xtreampackages.com",
-  address: "PO Box 5566, Humaidiya 1, Ajman, UAE",
+  address: "PO Box 5566, Humaidiya 1, Ajman, United Arab Emirates",
   contactPerson: "Shivu B.J, Sales Manager"
 };
 
@@ -20,57 +18,55 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
 
+  // Header turns solid once the page scrolls
   const header = document.querySelector(".header");
-  const onScroll = () => header && header.classList.toggle("solid", window.scrollY > 40);
+  const onScroll = () => header.classList.toggle("solid", window.scrollY > 30 || document.querySelector(".nav.open"));
   onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
 
+  // Mobile menu
   const toggle = document.querySelector(".nav-toggle"), nav = document.querySelector(".nav");
-  if (toggle && nav) toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open"); toggle.setAttribute("aria-expanded", open);
-    header.classList.add("solid");
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open);
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    onScroll();
   });
 
-  // Reveal on scroll
-  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { threshold: .12 }) : null;
-  document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
-  setTimeout(() => document.querySelectorAll(".reveal").forEach(el => el.classList.add("in")), 2500);
-
   // Gallery filters
-  document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll(".filters button").forEach(x => x.classList.remove("on"));
-    b.classList.add("on");
-    document.querySelectorAll(".work [data-cat]").forEach(t =>
-      t.hidden = !(b.dataset.f === "all" || t.dataset.cat.split(" ").includes(b.dataset.f)));
+  const tabs = document.querySelectorAll(".tabs button");
+  tabs.forEach(b => b.addEventListener("click", () => {
+    tabs.forEach(x => x.setAttribute("aria-pressed", x === b));
+    document.querySelectorAll(".work figure[data-cat]").forEach(f =>
+      f.hidden = !(b.dataset.f === "all" || f.dataset.cat.split(" ").includes(b.dataset.f)));
   }));
 
-  // Tap a gallery photo to view it large
-  document.querySelectorAll(".work .tile").forEach(t => t.addEventListener("click", () => {
-    const im = t.querySelector("img"), cap = t.querySelector(".cap b");
+  // Photo viewer
+  document.querySelectorAll(".work button").forEach(btn => btn.addEventListener("click", () => {
+    const im = btn.querySelector("img"), cap = btn.closest("figure").querySelector("figcaption b");
     const lb = document.createElement("div");
-    lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Photo viewer");
-    lb.innerHTML = '<button aria-label="Close">&times;</button><img alt=""><p></p>';
-    lb.querySelector("img").src = im.currentSrc || im.src; lb.querySelector("img").alt = im.alt;
+    lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Photo");
+    lb.innerHTML = '<button aria-label="Close photo">&times;</button><img alt=""><p></p>';
+    lb.querySelector("img").src = im.currentSrc || im.src;
+    lb.querySelector("img").alt = im.alt;
     lb.querySelector("p").textContent = cap ? cap.textContent : "";
-    const close = () => { lb.remove(); document.removeEventListener("keydown", esc); };
+    const close = () => { lb.remove(); document.removeEventListener("keydown", esc); btn.focus(); };
     const esc = e => { if (e.key === "Escape") close(); };
     lb.addEventListener("click", close); document.addEventListener("keydown", esc);
-    document.body.appendChild(lb);
+    document.body.appendChild(lb); lb.querySelector("button").focus();
   }));
 
-  // FAQ: one open at a time
+  // FAQ: one answer open at a time
   const items = document.querySelectorAll(".faq details");
   items.forEach(d => d.addEventListener("toggle", () => { if (d.open) items.forEach(o => { if (o !== d) o.open = false; }); }));
 
-  // Quote form -> WhatsApp or email
+  // Quote form: opens WhatsApp or email with the details filled in
   const form = document.querySelector("#quote-form");
   if (form) form.addEventListener("submit", e => {
     e.preventDefault();
     if (!form.reportValidity()) return;
     const d = new FormData(form);
     const text = [
-      "Quote request — Xtream",
+      "Quote request",
       "Name: " + d.get("name"),
       "Company: " + (d.get("company") || "-"),
       "Phone: " + d.get("phone"),
