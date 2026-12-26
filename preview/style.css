@@ -74,14 +74,14 @@ h3{font-size:clamp(1.45rem,2vw,1.9rem);line-height:1.15}
 .lid::after{content:"";position:absolute;inset:28px;border:1px solid rgba(184,149,90,.22);pointer-events:none}
 
 /* Hero */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:100vh;min-height:100svh;padding-top:88px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;padding-top:88px}
 .hero .lid{display:flex;align-items:flex-end;padding:110px 9% 100px}
 .hero-copy{position:relative;z-index:1;max-width:620px}
 .hero h1{color:#fff}
 .hero .lede{margin:30px 0 42px;color:#d6cad2}
 .hero .actions{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
-.hero-photo{position:relative;background:#e9e7e3;overflow:hidden}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero-photo{background:#e9e7e3}
+.hero-photo img{width:100%;height:auto}
 
 /* Sections */
 .sec{padding:140px 0}
@@ -112,7 +112,7 @@ h3{font-size:clamp(1.45rem,2vw,1.9rem);line-height:1.15}
 /* Full-bleed band */
 .band{background:var(--ink);color:#efe8ec;padding:0 0 120px}
 .band figure{max-width:1600px;margin:0 auto}
-.band img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 55%}
+.band img{width:100%;height:auto}
 .band figcaption{max-width:var(--max);margin:22px auto 0;padding:0 40px;color:#a99ea6;font-size:.95rem}
 
 /* Finishes */
@@ -225,7 +225,6 @@ legend{font-size:.92rem;margin-bottom:12px}
   .wrap{padding:0 28px}
   .hero{grid-template-columns:1fr}
   .hero .lid{padding:90px 8% 80px}
-  .hero-photo{min-height:70vh}
   .intro,.collection,.collection.flip,.finishes,.closing .lid,.svc,.svc.text-only,.split,.contact{grid-template-columns:1fr;gap:50px}
   .collection.flip .c-media,.svc:nth-of-type(even) .s-media{order:0}
   .finishes h2{position:static}
@@ -242,7 +241,6 @@ legend{font-size:.92rem;margin-bottom:12px}
   .sec{padding:90px 0}
   .lid::before{inset:12px}.lid::after{inset:17px}
   .hero .lid{padding:70px 28px 64px}
-  .hero-photo{min-height:56vh}
   .page-hero .lid{padding:80px 28px 70px}
   .closing .lid{padding:80px 28px}
   .steps,.fr,.f-grid{grid-template-columns:1fr}
